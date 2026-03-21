@@ -1,0 +1,2 @@
+Buffer the output of a command and save to a file only on success.
+
