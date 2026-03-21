@@ -7,10 +7,14 @@
 #include <errno.h>
 #include <sys/wait.h>
 
-char const HELP[] = "Usage: tbuf [-o OUT][-a (append)][-b BLEN] COMMAND...\n";
+char const HELP[] =
+    "Usage: tbuf [-o OUT][-a (append)][-b BLEN] COMMAND..." "\n"
+    ""                                                      "\n"
+    "Bufers the output of a command and writes it to a file or stdout on success." "\n"
+    ;
 
-#define errorf(FMT, ...) fprintf(stderr, "tbuf: error: " FMT "\n", ##__VA_ARGS__)
-#define errorf_sys(FMT, ...) errorf( FMT ": %s", ##__VA_ARGS__, strerror(errno))
+#define errorf(FMT, ...)     fprintf(stderr, "tbuf: error: " FMT "\n", ##__VA_ARGS__)
+#define errorf_sys(FMT, ...) fprintf(stderr, "tbuf: error: " FMT ": %s", ##__VA_ARGS__, strerror(errno))
 
 int
 main(int _argc, char *_argv[])
